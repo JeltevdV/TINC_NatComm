@@ -52,3 +52,40 @@ Internet access is needed for Ensembl identifier mapping and retrieval of the
 human NicheNet reference networks. The script saves individual figure panels
 as PDFs in `figures/` and exports the three calculated worksheets for
 Supplementary Table S1 as an Excel workbook.
+
+
+Single cell analysis of naïve and APC mutant HUB040 organoids
+
+scRNA_HUB040_APC.R compares APC mutant HUB040 organoids (GSM6571261, UMC-JB-s001) with naïve HUB040 organoids (GSM6571260, UMC-JB-s003). It downloads GSE213079_RAW.tar from GEO series GSE213079, or reuses the archive in Raw_data/, and extracts the two transcript count matrices.
+
+Place the following files in signatures/. Both are tab separated text files with gene symbols in the first column and no header.
+
+Filename
+
+Gene signature
+
+NewTINC.txt
+
+HUB040 TINC signature provided in Supplementary Data 2 of this study (Bugter et al.)
+
+VanderFlier.csv
+
+Van der Flier, L. G. et al. The Intestinal Wnt/TCF Signature. Gastroenterology 132, 628–632 (2007).
+
+Run from the repository root:
+
+Rscript scRNA_HUB040_APC.R
+
+The script saves five PDFs in figures/HUB040_APC/.
+
+Figure
+
+Panels
+
+Extended Data Figure 4
+
+e, TINC module score by organoid line. f, TINC versus WNT module scores per cell.
+
+Supplementary Figure 5
+
+e, UMAP by cluster. f, UMAP by organoid line. g, TINC module score by cluster.
