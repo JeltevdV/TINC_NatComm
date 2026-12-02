@@ -1,12 +1,12 @@
 # HUB040 organoids | Figure 3 and Extended Data Figure 2
-# GEO: GSE226256. Run from a project directory containing Raw_data/ and signatures/.
+# Single cell matrices: GSE213079_RAW.tar. Place the archive in Raw_data/.
+# Run from the repository root with the signature files in signatures/.
 library(Seurat)
 library(dplyr)
 library(ggplot2)
 library(GSEABase)
 
 # Extended Data 2h: the published colour scale suggests weights per sender cell.
-# Set to FALSE if the original panel used total weights.
 ed2h_per_cell <- TRUE
 base_dir <- "."
 dir.create("figures", showWarnings = FALSE)
@@ -19,13 +19,30 @@ save_panel <- function(panel, plot, width = 6, height = 5) {
 raw_dir <- file.path(base_dir, "Raw_data")
 samples <- c("UMC-JB-s003", "UMC-JB-s010", "UMC-JB-s012", "UMC-JB-s014", "UMC-JB-s016")
 
+archive <- file.path(raw_dir, "GSE213079_RAW.tar")
+count_files <- function(paths, sample) {
+  paths[grepl(paste0(sample, ".*TranscriptCounts\\.tsv(\\.gz)?$"), basename(paths))]
+}
+if (file.exists(archive)) {
+  members <- utils::untar(archive, list = TRUE)
+  for (sample in samples) {
+    if (!length(count_files(list.files(raw_dir), sample))) {
+      member <- count_files(members, sample)
+      if (length(member) != 1L || basename(member) != member)
+        stop("Expected one top level transcript count matrix for ", sample)
+      utils::untar(archive, files = member, exdir = raw_dir)
+    }
+  }
+}
+
 read_counts <- function(sample) {
-  
-  file <- list.files(raw_dir,
-                     pattern = paste0(sample, ".*TranscriptCounts.tsv$"),
-                     full.names = TRUE)
-  
-  if(length(file) != 1) stop(paste("File not found or multiple files for", sample))
+  files <- count_files(list.files(raw_dir, full.names = TRUE), sample)
+  # Prefer the original uncompressed input when both versions are present.
+  plain <- files[endsWith(files, ".tsv")]
+  if (length(plain)) files <- plain
+  if (length(files) != 1L)
+    stop("Expected one transcript count matrix for ", sample, " in ", raw_dir)
+  file <- files[[1L]]
   
   counts <- read.delim(file, header = TRUE, sep = "\t", check.names = FALSE)
   
@@ -520,6 +537,3 @@ writexl::write_xlsx(
   ),
   path = "Supplementary_Table_S1_computed.xlsx"
 )
-
-
-
