@@ -56,36 +56,26 @@ Supplementary Table S1 as an Excel workbook.
 
 Single cell analysis of naïve and APC mutant HUB040 organoids
 
-scRNA_HUB040_APC.R compares APC mutant HUB040 organoids (GSM6571261, UMC-JB-s001) with naïve HUB040 organoids (GSM6571260, UMC-JB-s003). It downloads GSE213079_RAW.tar from GEO series GSE213079, or reuses the archive in Raw_data/, and extracts the two transcript count matrices.
+## Single cell analysis of naïve and APC mutant HUB040 organoids
 
-Place the following files in signatures/. Both are tab separated text files with gene symbols in the first column and no header.
+`scRNA_HUB040_APC.R` compares APC mutant HUB040 organoids (GSM6571261, UMC-JB-s001) with naïve HUB040 organoids (GSM6571260, UMC-JB-s003). It downloads `GSE213079_RAW.tar` from [GEO series GSE213079](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213079), or reuses the archive in `Raw_data/`, and extracts the two transcript count matrices.
 
-Filename
+Place the following files in `signatures/`. Both are tab separated text files with gene symbols in the first column and no header.
 
-Gene signature
-
-NewTINC.txt
-
-HUB040 TINC signature provided in Supplementary Data 2 of this study (Bugter et al.)
-
-VanderFlier.csv
-
-Van der Flier, L. G. et al. The Intestinal Wnt/TCF Signature. Gastroenterology 132, 628–632 (2007).
+| Filename | Gene signature |
+| --- | --- |
+| `NewTINC.txt` | HUB040 TINC signature provided in Supplementary Data 2 of this study (Bugter et al.) |
+| `VanderFlier.csv` | Van der Flier, L. G. et al. [The Intestinal Wnt/TCF Signature](https://doi.org/10.1053/j.gastro.2006.08.039). *Gastroenterology* **132**, 628–632 (2007). |
 
 Run from the repository root:
 
+```sh
 Rscript scRNA_HUB040_APC.R
+```
 
-The script saves five PDFs in figures/HUB040_APC/.
+The script saves five PDFs in `figures/HUB040_APC/`.
 
-Figure
-
-Panels
-
-Extended Data Figure 4
-
-e, TINC module score by organoid line. f, TINC versus WNT module scores per cell.
-
-Supplementary Figure 5
-
-e, UMAP by cluster. f, UMAP by organoid line. g, TINC module score by cluster.
+| Figure | Panels |
+| --- | --- |
+| Extended Data Figure 4 | **e**, TINC module score by organoid line. **f**, TINC versus WNT module scores per cell. |
+| Supplementary Figure 5 | **e**, UMAP by cluster. **f**, UMAP by organoid line. **g**, TINC module score by cluster. |
