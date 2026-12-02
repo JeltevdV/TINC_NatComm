@@ -20,12 +20,7 @@ were added manually.
 
 ## Count matrices
 
-The sequencing data are deposited in GEO under
-[GSE226256](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE226256).
-
-Place the five uncompressed transcript count matrices in `Raw_data/`.
-Each filename should contain the corresponding sample identifier and end in
-`TranscriptCounts.tsv`.
+Download GSE213079_RAW.tar from the supplementary files for GEO series GSE213079 and place it in Raw_data/. Run the script from the repository root. It extracts the transcript count matrices for the five samples listed below and reads them directly from the .tsv.gz files.
 
 | Sample identifier | Sample label |
 | --- | --- |
